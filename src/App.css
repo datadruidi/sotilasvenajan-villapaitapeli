@@ -25,12 +25,12 @@
   flex-direction: column;
   align-items: center;
   gap: clamp(0.35rem, 1.4vh, 1rem);
-  transform: translateY(clamp(-4rem, -6vh, -1.25rem));
+  transform: translateY(clamp(-4rem, 50% - 50dvh, 0rem));
   padding: clamp(0.5rem, 2vh, 2rem);
   width: 100%;
   max-width: 520px;
   max-height: 100dvh;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 .splash-logo-btn {
@@ -148,6 +148,56 @@
   flex-shrink: 0;
   margin-top: -0.35rem;
 }
+
+.splash-christmas {
+  margin-top: 1.1rem;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: min(94%, 19rem);
+  min-height: 2rem;
+  border-radius: 1rem;
+  background: #10463c;
+  color: #fffaf0;
+  font-size: clamp(0.65rem, 3.1vw, 0.7rem);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.splash-christmas .menu-new-stamp { top: -0.85rem; font-size: 0.58rem; padding: 0.04rem 0.2rem; transform: rotate(6deg); }
+
+.splash-christmas span:not(.menu-new-stamp) {
+  color: #ffe2a1;
+  font-weight: 800;
+}
+
+.splash-christmas span:not(.menu-new-stamp)::before {
+  content: '';
+  display: inline-block;
+  vertical-align: 0.05em;
+  width: 0.64em;
+  height: 0.64em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: #ff4545;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .splash-christmas span:not(.menu-new-stamp)::before {
+    animation: christmas-live-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes christmas-live-pulse {
+  0%, 100% { opacity: 0.65; box-shadow: 0 0 0 0 #ff454500; }
+  50% { opacity: 1; box-shadow: 0 0 0 3px #ff45454d, 0 0 7px #ff4545; }
+}
+
+.splash-christmas:hover { background: #0a362e; }
+.splash-christmas:focus-visible { outline: 2px solid #10463c; outline-offset: 2px; }
 
 .splash-store-links {
   width: 100%;

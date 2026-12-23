@@ -760,9 +760,19 @@ export function SplashScreen({ onPlay, onPlayTypingGame, onOpenDailyBrief, muted
           </div>
         </div>
         <div className="splash-buttons">
-          <button type="button" className="splash-play-btn option-btn-new" onClick={onPlay}>
-            {isEnglish ? 'Play Military Quiz' : 'Pelaa sotilastietovisaa'}
+          <a
+            className="splash-christmas option-btn-new"
+            href="https://joulurauha.villapaitapeli.workers.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => playButtonClick(muted)}
+          >
+            {isEnglish ? 'Merry Christmas! · Sanctioned ships' : 'Hyvää joulua! · Sanktioidut alukset'}
+            <span>LIVE ↗</span>
             <span className="menu-new-stamp" aria-hidden="true">{isEnglish ? 'NEW!' : 'UUTTA!'}</span>
+          </a>
+          <button type="button" className="splash-play-btn" onClick={onPlay}>
+            {isEnglish ? 'Play Military Quiz' : 'Pelaa sotilastietovisaa'}
           </button>
           <button type="button" className="splash-info-btn" onClick={onPlayTypingGame}>
             {isEnglish ? 'Play Tank Racer' : 'Pelaa tankkirallia'}
